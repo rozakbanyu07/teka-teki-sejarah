@@ -8,6 +8,7 @@ export interface UserProfile {
   currentLevel?: number;
   dailyChallengeCompletedDate?: string;
   dailyStreak?: number;
+  photoURL?: string;
 }
 
 export type Direction = "across" | "down";

@@ -3,21 +3,28 @@ import Auth from "./components/Auth";
 import Crossword from "./components/Crossword";
 import Leaderboard from "./components/Leaderboard";
 import Profile from "./components/Profile";
+import MiniGame from "./components/MiniGame";
+import Tutorial from "./components/Tutorial";
 import { UserProfile } from "./types";
 import { onAuthStateChanged, signOut } from "firebase/auth";
 import { doc, getDoc, onSnapshot } from "firebase/firestore";
 import { auth, db } from "./firebase";
-import { LogOut, User, Calendar, Flame } from "lucide-react";
+import { LogOut, User, Calendar, Flame, Gamepad2, HelpCircle } from "lucide-react";
 import { getEarnedBadges } from "./utils";
 
 export default function App() {
   const [user, setUser] = useState<UserProfile | null>(null);
   const [loading, setLoading] = useState(true);
-  const [view, setView] = useState<"game" | "profile" | "daily">("game");
+  const [view, setView] = useState<"game" | "profile" | "daily" | "minigame" | "tutorial">("game");
 
   useEffect(() => {
     let unsubDoc: (() => void) | undefined;
     const unsubscribe = onAuthStateChanged(auth, (firebaseUser) => {
+      if (unsubDoc) {
+        unsubDoc();
+        unsubDoc = undefined;
+      }
+      
       if (firebaseUser) {
         try {
           unsubDoc = onSnapshot(doc(db, "users", firebaseUser.uid), (docSnap) => {
@@ -36,10 +43,6 @@ export default function App() {
           setLoading(false);
         }
       } else {
-        if (unsubDoc) {
-          unsubDoc();
-          unsubDoc = undefined;
-        }
         setUser(null);
         setLoading(false);
       }
@@ -82,6 +85,28 @@ export default function App() {
           </div>
           <div className="flex items-center gap-4">
             <button
+              onClick={() => setView(view === "minigame" ? "game" : "minigame")}
+              className={`hidden md:flex items-center gap-2 px-4 py-2 rounded-full font-black text-sm border-2 transition-colors ${
+                view === "minigame" 
+                  ? "bg-indigo-300 text-indigo-900 border-indigo-300" 
+                  : "bg-indigo-800/40 text-indigo-100 border-indigo-400/30 hover:bg-indigo-700/50 hover:text-white"
+              }`}
+            >
+              <Gamepad2 size={18} />
+              MINI GAME
+            </button>
+            <button
+              onClick={() => setView(view === "tutorial" ? "game" : "tutorial")}
+              className={`hidden md:flex items-center gap-2 px-4 py-2 rounded-full font-black text-sm border-2 transition-colors ${
+                view === "tutorial" 
+                  ? "bg-indigo-300 text-indigo-900 border-indigo-300" 
+                  : "bg-indigo-800/40 text-indigo-100 border-indigo-400/30 hover:bg-indigo-700/50 hover:text-white"
+              }`}
+            >
+              <HelpCircle size={18} />
+              TUTORIAL
+            </button>
+            <button
               onClick={() => setView(view === "daily" ? "game" : "daily")}
               className={`hidden md:flex items-center gap-2 px-4 py-2 rounded-full font-black text-sm border-2 transition-colors ${
                 view === "daily" 
@@ -116,9 +141,13 @@ export default function App() {
             )}
 
             <button onClick={() => setView("profile")} className="flex items-center gap-2 hover:bg-indigo-700/50 p-1.5 pr-3 rounded-full transition border border-transparent hover:border-indigo-400/30 text-left">
-              <div className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-white bg-pink-500 font-bold text-white shadow-md">
-                {user.displayName.substring(0, 2).toUpperCase()}
-              </div>
+              {user.photoURL ? (
+                <img src={user.photoURL} alt="Profile" className="h-10 w-10 rounded-full border-2 border-white object-cover shadow-md" />
+              ) : (
+                <div className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-white bg-pink-500 font-bold text-white shadow-md">
+                  {user.displayName.substring(0, 2).toUpperCase()}
+                </div>
+              )}
               <div className="hidden md:block leading-none text-left">
                 <p className="text-sm font-bold text-white">{user.displayName}</p>
                 <p className="text-[10px] text-indigo-200">{user.className}</p>
@@ -138,6 +167,10 @@ export default function App() {
       <main className="mx-auto w-full px-4 py-6 md:py-8">
         {view === "profile" ? (
           <Profile user={user} onBack={() => setView("game")} />
+        ) : view === "minigame" ? (
+          <MiniGame user={user} onBack={() => setView("game")} />
+        ) : view === "tutorial" ? (
+          <Tutorial onBack={() => setView("game")} />
         ) : (
           <div className="flex flex-col gap-6">
             <div className="w-full">

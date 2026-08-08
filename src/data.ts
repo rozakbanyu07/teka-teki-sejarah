@@ -446,6 +446,8 @@ export const BADGES: Badge[] = [
   { id: "b2", name: "History Scholar", icon: "🥈", threshold: 500, description: "Mencapai 500 poin" },
   { id: "b3", name: "Era Expert", icon: "🥇", threshold: 1500, description: "Mencapai 1500 poin" },
   { id: "b4", name: "Master of History", icon: "👑", threshold: 2500, description: "Menyelesaikan hampir semua teka-teki" },
+  { id: "b5", name: "Time Traveler", icon: "⏳", threshold: 5000, description: "Mencapai 5000 poin" },
+  { id: "b6", name: "History Legend", icon: "💎", threshold: 10000, description: "Mencapai 10000 poin" },
   { id: "daily", name: "Daily Challenger", icon: "📅", threshold: 0, description: "Menyelesaikan Tantangan Harian" },
 ];
 
