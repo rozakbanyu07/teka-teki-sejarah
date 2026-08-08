@@ -13,7 +13,7 @@ export function getEarnedBadges(user: UserProfile): Badge[] {
     if (badge.id === "daily") {
       return !!user.dailyChallengeCompletedDate;
     }
-    return user.score >= badge.threshold;
+    return (user.score || 0) >= badge.threshold;
   });
 }
 

@@ -127,7 +127,7 @@ export default function App() {
 
             <div className="bg-white text-indigo-900 px-4 py-2 rounded-full font-black hidden md:flex items-center gap-2">
               <span className="text-xs uppercase opacity-60">Skor</span>
-              <span className="text-xl">{user.score}</span>
+              <span className="text-xl">{user.score || 0}</span>
             </div>
             
             {getEarnedBadges(user).length > 0 && (

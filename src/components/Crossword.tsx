@@ -26,7 +26,7 @@ export default function Crossword({ user, isDailyChallenge }: CrosswordProps) {
   const gridWidth = levelData.gridWidth;
   const gridHeight = levelData.gridHeight;
 
-  const completedWords = useMemo(() => new Set(user.completedWords), [user.completedWords]);
+  const completedWords = useMemo(() => new Set(user.completedWords || []), [user.completedWords]);
   const [selectedWordId, setSelectedWordId] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const [currentWordInput, setCurrentWordInput] = useState("");
@@ -88,8 +88,8 @@ export default function Crossword({ user, isDailyChallenge }: CrosswordProps) {
     if (currentWordInput === selectedWord.answer) {
       // Correct!
       playCorrectSound();
-      const newCompleted = [...user.completedWords, selectedWord.id];
-      let newScore = user.score + selectedWord.answer.length * 10;
+      const newCompleted = [...(user.completedWords || []), selectedWord.id];
+      let newScore = (user.score || 0) + selectedWord.answer.length * 10;
       setIsError(false);
       setCurrentWordInput("");
       setSelectedWordId(null);

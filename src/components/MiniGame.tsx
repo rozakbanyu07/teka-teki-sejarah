@@ -55,7 +55,7 @@ export default function MiniGame({ user, onBack }: MiniGameProps) {
   const saveScore = async (finalScore: number) => {
     setSaving(true);
     try {
-      const updatedScore = user.score + finalScore;
+      const updatedScore = (user.score || 0) + finalScore;
       await updateDoc(doc(db, "users", user.uid), {
         score: updatedScore
       });
@@ -63,6 +63,27 @@ export default function MiniGame({ user, onBack }: MiniGameProps) {
       console.error("Error saving score:", err);
     }
     setSaving(false);
+  };
+
+  const resetGame = () => {
+    setQuestionIndex(0);
+    setScore(0);
+    setGameOver(false);
+    
+    // Generate new questions
+    const allWords = PUZZLE_LEVELS.flatMap(l => l.words);
+    const shuffled = [...allWords].sort(() => 0.5 - Math.random());
+    const selected = shuffled.slice(0, 10).map(w => {
+      const isCorrect = Math.random() > 0.5;
+      const displayAnswer = isCorrect ? w.answer : shuffled[Math.floor(Math.random() * shuffled.length)].answer;
+      return {
+        clue: w.clue,
+        displayAnswer,
+        isCorrect,
+        actualAnswer: w.answer
+      };
+    });
+    setQuestions(selected);
   };
 
   if (questions.length === 0) return <div>Loading...</div>;
@@ -73,12 +94,20 @@ export default function MiniGame({ user, onBack }: MiniGameProps) {
         <h2 className="text-3xl font-black text-indigo-900 mb-4">Permainan Selesai!</h2>
         <p className="text-lg text-indigo-600 mb-6">Skor kamu di Mini Game ini:</p>
         <div className="text-6xl font-black text-orange-500 mb-8">+{score}</div>
-        <button
-          onClick={() => window.location.reload()}
-          className="rounded-full bg-indigo-600 px-8 py-3 font-black text-white shadow-lg transition hover:bg-indigo-700"
-        >
-          MAINKAN LAGI
-        </button>
+        <div className="flex gap-4 justify-center">
+          <button
+            onClick={onBack}
+            className="rounded-full bg-indigo-100 px-8 py-3 font-black text-indigo-900 shadow-sm transition hover:bg-indigo-200 border-2 border-indigo-200"
+          >
+            KEMBALI
+          </button>
+          <button
+            onClick={resetGame}
+            className="rounded-full bg-indigo-600 px-8 py-3 font-black text-white shadow-lg transition hover:bg-indigo-700"
+          >
+            MAINKAN LAGI
+          </button>
+        </div>
       </div>
     );
   }

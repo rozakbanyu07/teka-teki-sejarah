@@ -161,7 +161,7 @@ export default function Profile({ user, onBack }: ProfileProps) {
             </div>
             <div className="bg-orange-50 rounded-2xl p-4 flex flex-col items-center">
               <span className="text-orange-400 text-xs font-bold uppercase tracking-wider mb-1">Kata Selesai</span>
-              <span className="text-3xl font-black text-orange-600">{user.completedWords.length}</span>
+              <span className="text-3xl font-black text-orange-600">{(user.completedWords || []).length}</span>
             </div>
             <div className="bg-red-50 rounded-2xl p-4 flex flex-col items-center">
               <span className="text-red-400 text-xs font-bold uppercase tracking-wider mb-1">Streak Harian</span>

@@ -22,7 +22,7 @@ export default function Leaderboard() {
 
   const classScores = users.reduce((acc, user) => {
     if (!acc[user.className]) acc[user.className] = 0;
-    acc[user.className] += user.score;
+    acc[user.className] += (user.score || 0);
     return acc;
   }, {} as Record<string, number>);
 
@@ -67,7 +67,7 @@ export default function Leaderboard() {
             <div className="flex h-full items-center justify-center text-sm text-slate-500 font-bold uppercase tracking-wider">Belum ada data</div>
           ) : (
             users.slice(0, 10).map((user, i) => {
-              const badges = getEarnedBadges(user.score);
+              const badges = getEarnedBadges(user);
               return (
                 <div key={user.uid} className="flex items-center justify-between rounded-xl bg-slate-800 p-3 shadow-sm hover:bg-slate-700 transition">
                   <div className="flex items-center gap-3">
