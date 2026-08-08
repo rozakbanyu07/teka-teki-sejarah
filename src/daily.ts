@@ -1439,7 +1439,7 @@ export const DAILY_PUZZLES: PuzzleLevel[] = [
       {
         "id": "D12_w2",
         "number": 2,
-        "answer": "PUGUTAN",
+        "answer": "PUPUTAN",
         "clue": "Perang ... Margarana di Bali",
         "direction": "down",
         "x": 14,
