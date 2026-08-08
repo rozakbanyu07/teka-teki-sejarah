@@ -1,0 +1,6 @@
+{
+  "name": "Teka-Teki Sejarah",
+  "description": "Game teka-teki silang sejarah kelas 11 SMA dengan papan peringkat kelas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

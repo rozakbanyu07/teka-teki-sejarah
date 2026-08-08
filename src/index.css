@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+@theme {
+  --color-indigo-50: #F8F1E5; 
+  --color-indigo-100: #EED9B9;
+  --color-indigo-200: #E2BB8E;
+  --color-indigo-300: #DE7544;
+  --color-indigo-400: #E55726;
+  --color-indigo-500: #D53E0F;
+  --color-indigo-600: #B72905;
+  --color-indigo-700: #9B0F06;
+  --color-indigo-800: #7A0804;
+  --color-indigo-900: #5E0006;
+  --color-indigo-950: #420002;
+}
+
+@layer utilities {
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background-color: #475569; /* slate-600 */
+    border-radius: 20px;
+  }
+}
