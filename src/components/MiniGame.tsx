@@ -37,24 +37,27 @@ export default function MiniGame({ user, onBack }: MiniGameProps) {
   }, []);
 
   const handleAnswer = (userAnswer: boolean) => {
-    if (questions[questionIndex].isCorrect === userAnswer) {
-      setScore(s => s + 10);
+    const isCorrect = questions[questionIndex].isCorrect === userAnswer;
+    const newScore = isCorrect ? score + 10 : score;
+    
+    if (isCorrect) {
+      setScore(newScore);
     }
     
     if (questionIndex < questions.length - 1) {
       setQuestionIndex(i => i + 1);
     } else {
       setGameOver(true);
-      saveScore();
+      saveScore(newScore);
     }
   };
 
-  const saveScore = async () => {
+  const saveScore = async (finalScore: number) => {
     setSaving(true);
     try {
-      const newScore = user.score + score;
+      const updatedScore = user.score + finalScore;
       await updateDoc(doc(db, "users", user.uid), {
-        score: newScore
+        score: updatedScore
       });
     } catch (err) {
       console.error("Error saving score:", err);
